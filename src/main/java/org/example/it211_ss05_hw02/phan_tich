@@ -1,0 +1,79 @@
+# Thiết kế REST API hệ thống mượn sách
+
+| Chức năng                                             | Method | URL                 | Query params (nếu có)         | Status thành công | Status lỗi (ví dụ) |
+| ----------------------------------------------------- | ------ | ------------------- | ----------------------------- | ----------------- | ------------------ |
+| Lấy danh sách sách (có phân trang & lọc theo tác giả) | GET    | `/books`            | `?page=1&limit=10&author=...` | 200 OK            | 400 Bad Request    |
+| Lấy chi tiết một sách                                 | GET    | `/books/{id}`       | Không                         | 200 OK            | 404 Not Found      |
+| Thêm sách mới                                         | POST   | `/books`            | Không                         | 201 Created       | 400 Bad Request    |
+| Cập nhật toàn bộ thông tin sách                       | PUT    | `/books/{id}`       | Không                         | 200 OK            | 404 Not Found      |
+| Cập nhật số lượng sách (chỉ 1 trường)                 | PATCH  | `/books/{id}`       | Không                         | 200 OK            | 400 Bad Request    |
+| Xóa sách                                              | DELETE | `/books/{id}`       | Không                         | 204 No Content    | 404 Not Found      |
+| Lấy danh sách thẻ mượn của một sách (sub-resource)    | GET    | `/books/{id}/loans` | `?page=1&limit=5`             | 200 OK            | 404 Not Found      |
+| Lấy danh sách tất cả thẻ mượn                         | GET    | `/loans`            | `?borrowerName=...`           | 200 OK            | 400 Bad Request    |
+| Tạo thẻ mượn mới                                      | POST   | `/loans`            | Không                         | 201 Created       | 400 Bad Request    |
+| Lấy chi tiết thẻ mượn                                 | GET    | `/loans/{id}`       | Không                         | 200 OK            | 404 Not Found      |
+| Trả sách (cập nhật ngày trả)                          | PATCH  | `/loans/{id}`       | Không                         | 200 OK            | 404 Not Found      |
+| Xóa thẻ mượn                                          | DELETE | `/loans/{id}`       | Không                         | 204 No Content    | 404 Not Found      |
+
+---
+
+# Ví dụ request
+
+## 1. Lấy tất cả sách của tác giả Nguyễn Nhật Ánh
+
+```http id="5dy6c8"
+GET /books?author=NguyenNhatAnh
+```
+
+---
+
+## 2. Thêm sách mới
+
+```http id="tktrkp"
+POST /books
+```
+
+Body:
+
+```json id="m9l9vt"
+{
+  "title": "Doraemon",
+  "author": "Fujiko Fujio",
+  "year": 1995,
+  "quantity": 20
+}
+```
+
+---
+
+## 3. Tạo thẻ mượn
+
+```http id="mjlwmq"
+POST /loans
+```
+
+Body:
+
+```json id="4vd0n9"
+{
+  "bookId": 1,
+  "borrowerName": "Nguyen Van A",
+  "borrowDate": "2026-05-20"
+}
+```
+
+---
+
+## 4. Trả sách
+
+```http id="f8b2k5"
+PATCH /loans/1
+```
+
+Body:
+
+```json id="0tb15e"
+{
+  "returnDate": "2026-05-25"
+}
+```
